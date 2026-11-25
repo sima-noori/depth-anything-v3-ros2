@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+build/
+install/
+log/
+*.onnx
+*.pt
+*.engine
+*.mp4
+*.avi
+*.jpg
+*.jpeg
+*.png
+.vscode/
+.idea/
