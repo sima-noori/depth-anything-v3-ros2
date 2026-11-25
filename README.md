@@ -30,6 +30,7 @@ Camera Publisher
 Depth Anything V3 + OpenVINO
     |
     | /depth/image_openvino
+| `/depth/image_view` | sensor_msgs/Image | Depth visualization image |
     v
 Depth Map
     |
@@ -113,7 +114,7 @@ source /opt/ros/jazzy/setup.bash
 source ~/openvino_test/bin/activate
 cd ~/depth-anything-v3-ros2
 source install/setup.bash
-ros2 run depth_anything_v3_cpu depth_node_openvino
+PYTHONPATH="$HOME/openvino_test/lib/python3.12/site-packages:$PYTHONPATH" ros2 run depth_anything_v3_cpu depth_node_openvino
 ```
 ### 3. Live camera and depth viewer
 
@@ -136,6 +137,7 @@ python3 pointcloud/depth_to_cloud.py
 |---|---|---|
 | `/camera/image_raw` | sensor_msgs/Image | Camera image |
 | `/depth/image_openvino` | sensor_msgs/Image | Relative depth map |
+| `/depth/image_view` | sensor_msgs/Image | Depth visualization image |
 | `/depth/points` | sensor_msgs/PointCloud2 | Colored 3D point cloud |
 
 ## Notes

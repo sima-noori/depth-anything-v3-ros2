@@ -15,7 +15,7 @@ class DepthAnythingOpenVINONode(Node):
         super().__init__('depth_anything_openvino_node')
 
         default_model_path = str(
-            Path(__file__).resolve().parents[2]
+            Path.home() / 'depth-anything-v3-ros2'
             / 'models'
             / 'DA3-SMALL.onnx'
         )
