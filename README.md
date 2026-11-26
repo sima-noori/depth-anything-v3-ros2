@@ -20,6 +20,7 @@ The RGB image and estimated depth map are also used to generate a colored PointC
 
 ## System Architecture
 
+```text
 USB Camera
     |
     v
@@ -30,7 +31,6 @@ Camera Publisher
 Depth Anything V3 + OpenVINO
     |
     | /depth/image_openvino
-| `/depth/image_view` | sensor_msgs/Image | Depth visualization image |
     v
 Depth Map
     |
@@ -43,6 +43,7 @@ Live Viewer          Point Cloud Generator
                            v
                          RViz
 
+```
 ## Requirements
 
 - Ubuntu 24.04
@@ -137,7 +138,6 @@ python3 pointcloud/depth_to_cloud.py
 |---|---|---|
 | `/camera/image_raw` | sensor_msgs/Image | Camera image |
 | `/depth/image_openvino` | sensor_msgs/Image | Relative depth map |
-| `/depth/image_view` | sensor_msgs/Image | Depth visualization image |
 | `/depth/points` | sensor_msgs/PointCloud2 | Colored 3D point cloud |
 
 ## Notes
@@ -145,3 +145,17 @@ python3 pointcloud/depth_to_cloud.py
 - Depth values are relative, not metric distances.
 - Inference runs on the CPU using OpenVINO.
 - Performance depends on the CPU and input image size.
+
+## Project Screenshots
+
+### System Overview
+![System Overview](screenshots/system_overview.png)
+
+### Camera RGB Image
+![Camera RGB](screenshots/camera_rgb.png)
+
+### Grayscale Depth Map
+![Depth Map](screenshots/depth_grayscale.png)
+
+### 3D Point Cloud in RViz
+![Point Cloud](screenshots/pointcloud_rviz.png)
